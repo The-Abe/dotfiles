@@ -1,0 +1,25 @@
+#!/bin/sh
+# Start Sway on the Intel iGPU plus all evdi (DisplayLink) devices, skipping NVIDIA.
+# Card numbers shift between boots, so look them up by kernel driver via sysfs.
+# If that fails quickly (or SWAY_I915_ONLY=1 is set), retry on the iGPU alone.
+cards() {
+    for c in /sys/class/drm/card[0-9]*; do
+        case "$c" in *-*) continue ;; esac
+        [ "$(basename "$(readlink -f "$c/device/driver" 2>/dev/null)")" = "$1" ] || continue
+        echo "/dev/dri/$(basename "$c")"
+    done | paste -sd:
+}
+
+igpu=$(cards i915)
+evdi=$(cards evdi)
+all="$igpu${evdi:+:$evdi}"
+
+if [ -z "$SWAY_I915_ONLY" ] && [ -n "$evdi" ]; then
+    start=$(date +%s)
+    WLR_DRM_DEVICES="$all" sway --unsupported-gpu "$@" && exit 0
+    [ $(($(date +%s) - start)) -lt 10 ] || exit 1
+    echo "sway failed with evdi devices, retrying on i915 only" >&2
+fi
+
+[ -n "$igpu" ] && export WLR_DRM_DEVICES="$igpu"
+exec sway --unsupported-gpu "$@"
