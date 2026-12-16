@@ -1,0 +1,4 @@
+["projects/claudeban"]
+    type = "git-repo"
+    url = "git@github.com:The-Abe/claudeban.git"
+    refreshPeriod = "30m"
