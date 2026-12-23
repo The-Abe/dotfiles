@@ -1,34 +1,38 @@
 #!/bin/bash
 
-# Get password from prompt
-source ~/.env
-if [ -z KPXC_PASSWORD ]; then
-  password=$(rofi -dmenu -p "KeePassXC Password" -password)
-else
-  password="$KPXC_PASSWORD"
+# Copy a Bitwarden password to the clipboard, chosen via rofi.
+# The session key is cached in $XDG_RUNTIME_DIR (tmpfs, mode 600) until the vault is locked.
+
+# Sway hotkeys start with a minimal PATH; bw and jq come from mise.
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/usr/local/bin:$PATH"
+
+session_file="${XDG_RUNTIME_DIR:-/tmp}/kp-bw-session"
+
+if [ -s "$session_file" ]; then
+  BW_SESSION=$(<"$session_file")
+  export BW_SESSION
 fi
 
-[ -z "$password" ] && echo "No password entered" >&2 && exit 1
-passwords=$(echo "$password" | keepassxc-cli ls -R $HOME/Obsidian/Files/abe.kdbx 2>/dev/null)
-[[ $? -ne 0 ]] && echo "Incorrect password" >&2 && exit 1
+if [ "$(bw status 2>/dev/null | jq -r .status)" != "unlocked" ]; then
+  password=$(rofi -dmenu -p "Bitwarden Password" -password </dev/null)
+  [ -z "$password" ] && echo "No password entered" >&2 && exit 1
+  BW_SESSION=$(BW_PASSWORD="$password" bw unlock --passwordenv BW_PASSWORD --raw 2>/dev/null)
+  [ -z "$BW_SESSION" ] && echo "Incorrect password" >&2 && exit 1
+  export BW_SESSION
+  (umask 077 && printf '%s' "$BW_SESSION" >"$session_file")
+fi
 
-IFS=$'\n'
-declare -a password_list
-for line in $passwords; do
-    if [[ $line == *"  "* ]]; then
-        password_list+=("${group}${line#  }")
-    else
-        group=$line
-    fi
-done
-unset IFS
+items=$(bw list items 2>/dev/null | jq -r '.[] | select(.login.password != null) | [.id, ((.name) + (if .login.username then " (" + .login.username + ")" else "" end))] | @tsv')
+[ -z "$items" ] && echo "No entries found" >&2 && exit 1
 
-chosen_pass=$(printf '%s\n' "${password_list[@]}" | rofi -dmenu -matching fuzzy -i -p "Select entry")
-[ -z "$chosen_pass" ] && echo "No password selected" && exit 1
-if [ $XDG_SESSION_TYPE = "x11" ]
-then
-    echo "$password" | keepassxc-cli show -a password $HOME/Obsidian/Files/abe.kdbx "$chosen_pass" 2>/dev/null | xsel -b
+chosen=$(printf '%s\n' "$items" | cut -f2- | rofi -dmenu -matching fuzzy -i -p "Select entry" -format i)
+[ -z "$chosen" ] && echo "No password selected" && exit 1
+
+id=$(printf '%s\n' "$items" | sed -n "$((chosen + 1))p" | cut -f1)
+
+if [ "$XDG_SESSION_TYPE" = "x11" ]; then
+  bw get password "$id" 2>/dev/null | xsel -b
 else
-    echo "$password" | keepassxc-cli show -a password $HOME/Obsidian/Files/abe.kdbx "$chosen_pass" 2>/dev/null | wl-copy
+  bw get password "$id" 2>/dev/null | wl-copy
 fi
 exit 0

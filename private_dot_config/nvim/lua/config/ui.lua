@@ -34,9 +34,20 @@ require('gitsigns').setup {
 -- Useful plugin to show you pending keybinds.
 vim.pack.add { gh 'folke/which-key.nvim' }
 require('which-key').setup {
+  win = {
+    height = { min = 4, max = 25 },
+    col = 4,
+    padding = { 1, 1 },
+    width = { min = 20, max = 120 },
+  },
+  layout = {
+    width = { min = 20, max = 120 },
+    spacing = 2
+  },
   -- Delay between pressing a key and opening which-key (milliseconds)
   delay = 0,
   icons = {
+    group = '',
     mappings = vim.g.have_nerd_font,
     rules = {
       -- Use the mini.icons "org" glyph for all Orgmode mappings. The global
@@ -185,11 +196,11 @@ vim.keymap.set('n', '<leader>id', function()
     week_start = 'monday',
     on_select = function(d) insert_at_cursor(d.iso) end,
   }
-end, { desc = 'Insert Date' })
+end, { desc = 'Date' })
 
-vim.keymap.set('n', '<leader>iD', function() insert_at_cursor(os.date '%Y-%m-%d') end, { desc = 'Insert Today' })
-vim.keymap.set('n', '<leader>it', function() insert_at_cursor(os.date '%H:%M') end, { desc = 'Insert Time' })
-vim.keymap.set('n', '<leader>iT', function() insert_at_cursor(os.date '%Y-%m-%d %H:%M') end, { desc = 'Insert DateTime' })
+vim.keymap.set('n', '<leader>iD', function() insert_at_cursor(os.date '%Y-%m-%d') end, { desc = 'Today' })
+vim.keymap.set('n', '<leader>it', function() insert_at_cursor(os.date '%H:%M') end, { desc = 'Time' })
+vim.keymap.set('n', '<leader>iT', function() insert_at_cursor(os.date '%Y-%m-%d %H:%M') end, { desc = 'DateTime' })
 
 vim.keymap.set('n', '<leader>iu', function()
   local uuid = table.concat({
@@ -200,10 +211,10 @@ vim.keymap.set('n', '<leader>iu', function()
     string.format('%012x', math.random(0, 0xffffffffffff)),
   }, '-')
   insert_at_cursor(uuid)
-end, { desc = 'Insert UUID' })
+end, { desc = 'UUID' })
 
 vim.keymap.set('n', '<leader>iw', function()
   insert_at_cursor('[[' .. vim.fn.expand '%:t:r' .. ']]')
-end, { desc = 'Insert Wiki Link' })
+end, { desc = 'Wiki Link' })
 
 vim.api.nvim_set_hl(0, "WhichKeyIcon", { link = "Special" })

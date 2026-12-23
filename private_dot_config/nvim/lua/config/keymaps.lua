@@ -61,17 +61,17 @@ local function toggle_opt(name, scope)
   vim.notify(('Option %s: %s'):format(name, state), vim.log.levels.INFO, { title = 'Toggle' })
 end
 
-vim.keymap.set('n', '<leader>tn', function() toggle_opt 'relativenumber' end, { desc = 'Toggle relative numbers' })
-vim.keymap.set('n', '<leader>tl', function() toggle_opt('wrap', 'wo') end, { desc = 'Toggle line wrap' })
-vim.keymap.set('n', '<leader>ts', function() toggle_opt('spell', 'wo') end, { desc = 'Toggle spell check' })
-vim.keymap.set('n', '<leader>tc', function() toggle_opt('cursorline', 'wo') end, { desc = 'Toggle cursor line' })
-vim.keymap.set('n', '<leader>tt', function() toggle_opt 'list' end, { desc = 'Toggle whitespace chars' })
-vim.keymap.set('n', '<leader>ti', function() require('ibl').toggle() end, { desc = 'Toggle indent guides' })
+vim.keymap.set('n', '<leader>tn', function() toggle_opt 'relativenumber' end, { desc = 'Relative numbers' })
+vim.keymap.set('n', '<leader>tl', function() toggle_opt('wrap', 'wo') end, { desc = 'Line wrap' })
+vim.keymap.set('n', '<leader>ts', function() toggle_opt('spell', 'wo') end, { desc = 'Spell check' })
+vim.keymap.set('n', '<leader>tc', function() toggle_opt('cursorline', 'wo') end, { desc = 'Cursor line' })
+vim.keymap.set('n', '<leader>tt', function() toggle_opt 'list' end, { desc = 'Whitespace chars' })
+vim.keymap.set('n', '<leader>ti', function() require('ibl').toggle() end, { desc = 'Indent guides' })
 vim.keymap.set('n', '<leader>tv', function()
   local vl = vim.diagnostic.config().virtual_lines
   vim.diagnostic.config { virtual_lines = not vl }
   vim.notify(('Diagnostic virtual lines: %s'):format(not vl and 'on' or 'off'), vim.log.levels.INFO, { title = 'Toggle' })
-end, { desc = 'Toggle diagnostic virtual lines' })
+end, { desc = 'Diagnostic virtual lines' })
 
 -- TIP: Disable arrow keys in normal mode
 -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')

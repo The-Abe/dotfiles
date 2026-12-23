@@ -27,6 +27,7 @@ application/x-extension-xhtml=userapp-Zen-PT3XW3.desktop
 application/x-extension-xht=userapp-Zen-PT3XW3.desktop
 x-scheme-handler/slack=slack.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/discord-378483863044882443=discord-378483863044882443.desktop
 
 [Added Associations]
 x-scheme-handler/http=userapp-Zen-PT3XW3.desktop;
@@ -39,3 +40,4 @@ application/x-extension-shtml=userapp-Zen-PT3XW3.desktop;
 application/xhtml+xml=userapp-Zen-PT3XW3.desktop;
 application/x-extension-xhtml=userapp-Zen-PT3XW3.desktop;
 application/x-extension-xht=userapp-Zen-PT3XW3.desktop;
+image/png=feh.desktop;

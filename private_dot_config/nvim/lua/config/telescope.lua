@@ -57,16 +57,16 @@ pcall(require('telescope').load_extension, 'ui-select')
 
 -- See `:help telescope.builtin`
 local builtin = require 'telescope.builtin'
-vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = 'Search Help' })
-vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Search Keymaps' })
-vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = 'Search Files' })
-vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = 'Search Select Telescope' })
-vim.keymap.set({ 'n', 'v' }, '<leader>sw', builtin.grep_string, { desc = 'Search current Word' })
-vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Search by Grep' })
-vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = 'Search Diagnostics' })
-vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = 'Search Resume' })
-vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = 'Search Recent Files ("." for repeat)' })
-vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = 'Search Commands' })
+vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = 'Help' })
+vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Keymaps' })
+vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = 'Files' })
+vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = 'Select Telescope' })
+vim.keymap.set({ 'n', 'v' }, '<leader>sw', builtin.grep_string, { desc = 'current Word' })
+vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Grep' })
+vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = 'Diagnostics' })
+vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = 'Resume' })
+vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = 'Recent Files ("." for repeat)' })
+vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = 'Commands' })
 vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = 'Find existing buffers' })
 
 -- Add Telescope-based LSP pickers when an LSP attaches to a buffer.
@@ -123,11 +123,11 @@ vim.keymap.set(
       prompt_title = 'Live Grep in Open Files',
     }
   end,
-  { desc = 'Search / in Open Files' }
+  { desc = 'Open Files' }
 )
 
 -- Shortcut for searching your Neovim configuration files
-vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = 'Search Neovim files' })
+vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = 'Neovim files' })
 
 -- Project switcher: find git repos in home directory
-vim.keymap.set('n', '<leader>sp', function() require('config.projects').project_find() end, { desc = 'Search Projects' })
+vim.keymap.set('n', '<leader>sp', function() require('config.projects').project_find() end, { desc = 'Projects' })
